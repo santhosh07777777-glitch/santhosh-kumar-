@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Placement Preparation Generator</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f8;
+    display:flex;
+    justify-content:center;
+    padding:30px;
+}
+.card{
+    background:#fff;
+    width:520px;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+.top-name{
+    text-align:center;
+    font-weight:bold;
+    color:#444;
+    margin-bottom:5px;
+}
+h2{
+    text-align:center;
+}
+label{
+    font-weight:bold;
+    display:block;
+    margin-top:10px;
+}
+input, select, button{
+    width:100%;
+    padding:8px;
+    margin-top:5px;
+}
+button{
+    background:#1976d2;
+    color:white;
+    border:none;
+    cursor:pointer;
+    margin-top:15px;
+}
+button:hover{
+    background:#125aa0;
+}
+.month{
+    background:#eef3ff;
+    padding:10px;
+    margin-top:10px;
+    border-radius:6px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="top-name">@santhoshKumar</div>
+    <h2>Placement Preparation Generator (2 Years)</h2>
+
+    <label>Preparation Level</label>
+    <select id="level">
+        <option value="beginner">Beginner</option>
+        <option value="intermediate">Intermediate</option>
+        <option value="advanced">Advanced</option>
+    </select>
+
+    <label>Company Type</label>
+    <select id="company">
+        <option value="service">Service Based Company</option>
+        <option value="product">Product Based Company</option>
+    </select>
+
+    <label>Enter months remain (1–24)</label>
+    <input type="number" id="months" min="1" max="24">
+
+    <!-- SIMPLE AND SAFE -->
+    <button onclick="generatePlan()">Generate Monthly Plan</button>
+
+    <div id="output"></div>
+</div>
+
+<script>
+function generatePlan(){
+
+    const months = parseInt(document.getElementById("months").value);
+    const level = document.getElementById("level").value;
+    const company = document.getElementById("company").value;
+    const output = document.getElementById("output");
+
+    output.innerHTML = "";
+
+    if (isNaN(months) || months < 1 || months > 24) {
+        output.innerHTML = "<b>Please enter months between 1 and 24.</b>";
+        return;
+    }
+
+    // 24 UNIQUE MONTH GOALS (NO REPEAT)
+    const monthGoals = [
+        "Programming basics & study habit",
+        "Logic building & conditions",
+        "Loops & number problems",
+        "Arrays basics",
+        "Strings & patterns",
+        "Functions & modular coding",
+        "Time complexity basics",
+        "Linked list concepts",
+        "Stack applications",
+        "Queue & recursion",
+        "Searching techniques",
+        "Sorting techniques",
+        "Revision of core topics",
+        "Trees basics",
+        "Binary search trees",
+        "Graphs fundamentals",
+        "Dynamic programming basics",
+        "Advanced DP problems",
+        "Mock coding interviews",
+        "System basics",
+        "Company-specific patterns",
+        "Full-length mock tests",
+        "HR & behavioral preparation",
+        "Final placement readiness"
+    ];
+
+    for (let i = 1; i <= months; i++) {
+
+        let plan = "";
+
+        // MONTH DIFFERENCE
+        plan += "<b>Main Goal:</b> " + monthGoals[i-1] + "<br>";
+
+        // LEVEL DIFFERENCE
+        if (level === "beginner") {
+            plan += "Level Focus: Learn concepts slowly + easy problems<br>";
+        } else if (level === "intermediate") {
+            plan += "Level Focus: Medium problems + problem patterns<br>";
+        } else {
+            plan += "Level Focus: Interview-level problems + optimization<br>";
+        }
+
+        // COMPANY DIFFERENCE
+        if (company === "service") {
+            plan += "Company Focus: Aptitude, reasoning, HR questions<br>";
+        } else {
+            plan += "Company Focus: Coding rounds & algorithm depth<br>";
+        }
+
+        // INTENSITY DIFFERENCE
+        if (i <= 6) {
+            plan += "Intensity: Low (foundation phase)";
+        } else if (i <= 12) {
+            plan += "Intensity: Medium (skill building)";
+        } else if (i <= 18) {
+            plan += "Intensity: High (interview prep)";
+        } else {
+            plan += "Intensity: Very High (placement phase)";
+        }
+
+        output.innerHTML += `
+            <div class="month">
+                <b>Month ${i}</b><br>
+                ${plan}
+            </div>
+        `;
+    }
+}
+</script>
+
+</body>
+</html>
